@@ -67,6 +67,14 @@ Full telemetry and record events are archived in [`results/r1_dual_stream_5.66B_
 
 ## Usage
 
+### Replaying the 1,024-bit paper claims
+
+Run `make verify-paper` with Python 3.9+ and PARI/GP 2.17+. The independent
+checker in [`proofs/`](proofs/README.md) verifies ECPP certificates for the
+proposed field and group order, computes both curve orders, and regenerates
+the concrete CRT, half-point, and r1 point-compatibility claims. These checks
+do not establish how any standardized parameters were historically selected.
+
 ### Python CLI (`walk.py` — zero external dependencies, Python 3.9+)
 
 ```bash

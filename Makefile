@@ -1,7 +1,7 @@
 CXX ?= c++
 CXXFLAGS ?= -std=c++17 -O3 -march=native -pthread -Wall -Wextra
 
-.PHONY: all test scanner clean
+.PHONY: all test scanner verify-paper clean
 
 all: scanner
 
@@ -13,6 +13,9 @@ cpp/r1_div_scan: cpp/r1_div_scan.cpp
 test: scanner
 	python3 -m unittest -v
 	./cpp/r1_div_scan --max-n 10000 --out-dir /tmp
+
+verify-paper:
+	python3 proofs/verify_1024.py
 
 clean:
 	rm -rf cpp/r1_div_scan __pycache__
