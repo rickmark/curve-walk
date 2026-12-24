@@ -146,6 +146,38 @@ ladders run in Jacobian coordinates (`walk.mul_small_jac`), which keeps a
 field inversion out of every group operation and is what makes a 1,024-bit
 width finish in a minute rather than hours.
 
+## FIPS 186-4 Domain Parameters From the Same Seed (`fips186.py`)
+
+For comparison with the curve derivation, `fips186.py` implements the four
+FIPS 186-4 appendix routines that bear on provenance: A.1.1.2 (generate the
+probable primes `p` and `q`), A.1.1.3 (validate them), A.2.3 (verifiable
+canonical generation of `g`) and A.2.4 (validate it). The seed is any file's
+octets. FIPS bounds `seedlen` only from below (`seedlen >= N`), so the
+50,637-octet extract in `samples/` is a permitted `domain_parameter_seed` —
+and the hash compresses it to one digest immediately, so its size does no
+work.
+
+One deviation is declared in the module docstring because the standard leaves
+it open: A.1.1.2 step 5 says that a composite `q` sends you back for a *new
+random* seed, which a fixed published seed cannot do, so this implementation
+increments the seed modulo `2^seedlen` and records how many increments were
+needed. The recorded seed is therefore the incremented one, and A.1.1.3 cannot
+tell that the publisher walked to it.
+
+Results for the pinned artifact at L = 1024, N = 160 (both validate):
+
+| hash | seed increments | counter | q |
+| --- | ---: | ---: | --- |
+| SHA-1 | 39 | 401 | `0x918c9fc275f48ac734b2d8f9189d85be0151c45d` |
+| SHA-256 | 128 | 125 | `0x94e11dde8eaccb280a97b6a01d40090750c8aa17` |
+
+1,024-bit finite-field DSA is deprecated (Logjam); these are illustrations,
+never for keys.
+
+```bash
+python3 fips186.py samples/yellow-wallpaper-1952.txt --hash sha256
+```
+
 ### Native Multi-Threaded C++17 Scanner (`cpp/r1_div_scan.cpp`)
 
 Requires a C++17 compiler with 128-bit integer support (`clang++` or `g++` on 64-bit ARM64 / x86_64):
