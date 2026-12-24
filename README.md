@@ -97,6 +97,14 @@ The single disagreement is the known isomorphism: on `secp224k1`, $5 \cdot 2^{-1
 
 A derivation that pins its input by digest has to pin the exact octets it reduces, so container-to-text extraction belongs in the specification rather than in a reader's text editor. `epub_text.py` writes that step out: spine order from the OPF, head/script/style/title dropped, a new line at each block boundary, horizontal whitespace collapsed, then an explicit substitution table and NFKD down to ASCII, failing loudly rather than dropping anything.
 
+The worked example's pinned artifact is republished here, so that the octets the derivation reduces are themselves content-addressed:
+
+| Artifact | Octets | SHA-256 |
+|---|---:|---|
+| `samples/yellow-wallpaper-1952.txt` | 50,637 | `d366ed8be912dddf3e942d2b3db6e8e1c9f42a22b6b230dadfd913d32a17db75` |
+
+It is the ASCII extraction of Project Gutenberg's EPUB of Charlotte Perkins Gilman's *The Yellow Wallpaper* ([etext 1952](https://www.gutenberg.org/ebooks/1952), container SHA-256 `8583beb8b65f32a4d1147a2ef2dc189507e9e4360be6f90616f98518b2a18148`), whole, Project Gutenberg licence header included: trimming front or back matter would mean choosing where to trim.
+
 **Parameters produced this way are illustrative.** They carry no twist-security analysis and no review; never use them for keys. Discussion and a worked example: [Pinning a Generator to a Book](https://rickmark.me/blog/pinning-a-generator-to-a-book/).
 
 ---
