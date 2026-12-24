@@ -131,11 +131,13 @@ def curve_order(p, b, traces=None, rounds=8, seed=0):
     candidates = [p + 1 - trace for trace in traces]
     if len(candidates) == 1:
         return candidates[0]
-    _, mul = _make_ec_ops(p, 0)[:2]
+    # Jacobian coordinates: one inversion-free ladder per candidate, which is
+    # what makes a 1,024-bit width finish in minutes rather than hours.
+    mul_jac = _make_ec_ops(p, 0)[4]
     rng = random.Random(seed)
     for _ in range(rounds):
-        point = random_point(p, b, rng)
-        candidates = [n for n in candidates if mul(n, point) is None]
+        x, y = random_point(p, b, rng)
+        candidates = [n for n in candidates if mul_jac(n, (x, y, 1))[2] == 0]
         if len(candidates) == 1:
             break
     if not candidates:
