@@ -135,7 +135,16 @@ python3 generate.py --sec2-coefficients
 # 7. Extract pinned ASCII octets from an EPUB, then derive four widths from them
 python3 epub_text.py book.epub --out text.txt
 python3 generate.py text.txt --width 160 --width 192 --width 224 --width 256
+
+# 8. Any width the model can reach; 1024 takes about 75 seconds
+python3 generate.py text.txt --width 1024
 ```
+
+Order identification tests each of the six sextic-twist traces by annihilation,
+so it costs one scalar multiplication per candidate per random point. Those
+ladders run in Jacobian coordinates (`walk.mul_small_jac`), which keeps a
+field inversion out of every group operation and is what makes a 1,024-bit
+width finish in a minute rather than hours.
 
 ### Native Multi-Threaded C++17 Scanner (`cpp/r1_div_scan.cpp`)
 
